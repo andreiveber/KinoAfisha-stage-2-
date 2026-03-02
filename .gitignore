@@ -1,0 +1,15 @@
+.vs/
+*.user
+*.suo
+*.userossache
+*.sln.docstates
+**/bin/**
+**/obj/**
+packages/
+bin/
+obj/
+*exe
+*.dll
+*pdb
+*log
+appsettings.Development.json
