@@ -1,0 +1,297 @@
+﻿@page "/film/{id}"
+@model KinoAfisha.Pages.FilmModel
+
+@{
+    ViewData["Title"] = $"{Model.CurrentFilm?.Title} | Мягкий кинотеатр";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a2a;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 3px solid red;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+            .header h1 {
+                font-size: 2.8em;
+                font-weight: 800;
+                margin-bottom: 5px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+                color: red;
+            }
+
+            .header a {
+                color: white;
+                text-decoration: none;
+                font-size: 1.2rem;
+                display: inline-block;
+                margin-top: 10px;
+                padding: 8px 20px;
+                background: rgba(255, 0, 0, 0.3);
+                border-radius: 30px;
+                transition: all 0.3s;
+            }
+
+                .header a:hover {
+                    background: red;
+                    transform: translateX(-5px);
+                }
+
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .film-detail {
+            background: black;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.2);
+            border: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .film-header {
+            display: flex;
+            gap: 30px;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a 0%, #000000 100%);
+        }
+
+        .poster-large {
+            flex: 0 0 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+            border: 3px solid red;
+        }
+
+            .poster-large img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+        .film-info-large {
+            flex: 1;
+        }
+
+            .film-info-large h1 {
+                font-size: 2.5rem;
+                color: red;
+                margin-bottom: 15px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+
+        .meta-large {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .director-large {
+            background: rgba(255, 0, 0, 0.1);
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 1px solid red;
+        }
+
+            .director-large span {
+                color: red;
+                font-weight: 300;
+                font-size: 0.8rem;
+                display: block;
+            }
+
+        .genre-large {
+            background: red;
+            padding: 10px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .description-large {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #f0f0f0;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+        }
+
+        .all-sessions {
+            padding: 30px;
+            background: #0a0a0a;
+            border-top: 2px solid red;
+        }
+
+            .all-sessions h2 {
+                color: red;
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .session-card {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid red;
+            border-radius: 50px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+            .session-card:hover {
+                background: red;
+                transform: scale(1.05);
+                box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+            }
+
+        .no-poster-large {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: red;
+            font-size: 0.9em;
+            padding: 15px 20px;
+            border-top: 3px solid red;
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        @@media (max-width: 768px) {
+            .film-header {
+                flex-direction: column;
+            }
+
+            .poster-large {
+                flex: 0 0 auto;
+                max-width: 250px;
+                margin: 0 auto;
+            }
+
+            .film-info-large h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>МЯГКИЙ КИНОТЕАТР</h1>
+        <a href="/">← Назад к афише</a>
+    </div>
+
+    <div class="container">
+        @if (Model.CurrentFilm != null)
+        {
+            <div class="film-detail">
+                <div class="film-header">
+                    <div class="poster-large">
+                        @if (!string.IsNullOrEmpty(Model.CurrentFilm.PosterPath))
+                        {
+                            <img src="@Model.CurrentFilm.PosterPath" alt="@Model.CurrentFilm.Title" />
+                        }
+                        else
+                        {
+                            <div class="no-poster-large">@Model.CurrentFilm.Title</div>
+                        }
+                    </div>
+
+                    <div class="film-info-large">
+                        <h1>@Model.CurrentFilm.Title</h1>
+
+                        <div class="meta-large">
+                            <div class="director-large">
+                                @Model.CurrentFilm.Director
+                                <span>режиссёр</span>
+                            </div>
+                            <div class="genre-large">
+                                @Model.CurrentFilm.Genre
+                            </div>
+                        </div>
+
+                        <div class="description-large">
+                            @Model.CurrentFilm.Description
+                        </div>
+                    </div>
+                </div>
+
+                <div class="all-sessions">
+                    <h2>Все сеансы</h2>
+                    @if (Model.CurrentFilm.Sessions != null && Model.CurrentFilm.Sessions.Any())
+                    {
+                        <div class="sessions-grid">
+                            @foreach (var session in Model.CurrentFilm.Sessions.OrderBy(s => s.StartTime))
+                            {
+                                <div class="session-card">
+                                    @session.StartTime.ToString("dd.MM.yyyy HH:mm")
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p style="text-align: center; color: #999;">Нет запланированных сеансов</p>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Мягкий кинотеатр | Челябинск (Алмаз)</p>
+    </div>
+</body>
+</html>
